@@ -14,7 +14,7 @@ namespace Commons
     /// One can derive from this class for more advanced usages.
     /// </summary>
     /// <typeparam name="T">A <see cref="MonoBehaviour"/> to perform pooling on.</typeparam>
-    public class GenericObjectPool<T> : IDisposable 
+    public class GenericObjectPool<T> : IDisposable, IInspectablePool
         where T : Object
     {
         #region FIELDS
@@ -114,6 +114,10 @@ namespace Commons
             OnPoolChanged += UpdateHierarchyName;
             
             CreatePool(initial, max, collectionChecks);
+
+#if UNITY_EDITOR
+            PoolMonitor.Attach(parent, this);
+#endif
         }
 
         #endregion
@@ -166,6 +170,20 @@ namespace Commons
         /// Returns amount of pool objects, both Active and Inactive
         /// </summary>
         public int Count => _createdPoolObjects.Count;
+
+        /// <summary>
+        /// Every instance the pool created, with its status. Intended for inspection; do not release or destroy
+        /// instances through it.
+        /// </summary>
+        public IReadOnlyDictionary<T, ObjectPoolStatus> Instances => _createdPoolObjects;
+
+        /// <summary>
+        /// Seconds left before the unused pool disposes itself, or -1 when no disposal is pending.
+        /// </summary>
+        public int SecondsUntilDisposal => _disposalCts.IsNull() ? -1 : CurrentTimeToLive;
+
+        IEnumerable<KeyValuePair<Object, ObjectPoolStatus>> IInspectablePool.InspectedInstances
+            => _createdPoolObjects.Select(instance => new KeyValuePair<Object, ObjectPoolStatus>(instance.Key, instance.Value));
 
         #endregion
 

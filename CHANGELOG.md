@@ -2,6 +2,13 @@
 
 All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package adheres to Semantic Versioning.
 
+## [1.2.0]
+
+### Added
+
+- In the editor, each pool's parent object lists the pool's instances in the inspector as a read-only list, active ones first, with the time until disposal while the pool is unused. Clicking an instance highlights it in the Hierarchy. The inspector component is added at runtime, never saved, and does not exist in builds.
+- `GenericObjectPool.Instances` lists every instance the pool created with its status, and `SecondsUntilDisposal` reports the time left before an unused pool disposes itself.
+
 ## [1.1.0]
 
 ### Fixed

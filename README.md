@@ -33,3 +33,8 @@ pool.Release(projectile);
 ```
 
 A pool with no active instances disposes itself after `timeToLive` seconds and destroys its pooled GameObjects; the next `Get` creates new ones. Call `Dispose` when the owner is destroyed.
+
+In the editor, select a pool's parent object to see its instances in the inspector as a read-only list, active ones
+first, with the time until disposal while the pool is unused. Click an instance to highlight it in the Hierarchy. The
+inspector component is never saved and does not exist in builds. `Instances` and `SecondsUntilDisposal` expose the same
+state in code.
