@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this package adheres to Semantic Versioning.
 
+## [1.1.0]
+
+### Fixed
+
+- Disposing a component pool, including the automatic disposal after its time to live, now destroys each pooled instance's GameObject instead of only the component, so no empty objects are left behind. Already destroyed instances are skipped.
+
 ## [1.0.7]
 
 ### Fixed

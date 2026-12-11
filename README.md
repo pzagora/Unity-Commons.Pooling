@@ -31,3 +31,5 @@ var pool = new GenericObjectPool<Projectile>(prefab, timeToLive: 10, initial: 8,
 var projectile = pool.Get();
 pool.Release(projectile);
 ```
+
+A pool with no active instances disposes itself after `timeToLive` seconds and destroys its pooled GameObjects; the next `Get` creates new ones. Call `Dispose` when the owner is destroyed.

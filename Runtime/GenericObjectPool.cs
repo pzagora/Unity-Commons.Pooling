@@ -179,7 +179,13 @@ namespace Commons
         }
         protected virtual void GetSetup(T poolItem) => HandleGenericSetup(poolItem, true);
         protected virtual void ReleaseSetup(T poolItem) => HandleGenericSetup(poolItem, false);
-        protected virtual void DestroySetup(T poolItem) => Object.Destroy(poolItem);
+        protected virtual void DestroySetup(T poolItem)
+        {
+            if (!poolItem)
+                return;
+
+            Object.Destroy(poolItem is Component component ? component.gameObject : poolItem);
+        }
 
         #endregion
 
